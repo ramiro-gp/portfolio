@@ -7,6 +7,13 @@ const main = document.querySelector<HTMLElement>('main');
 const footer = document.querySelector<HTMLElement>('footer');
 const skipLink = document.querySelector<HTMLElement>('.skip-link');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+interface PreferenceControls {
+  refresh(): void;
+  chooseTheme(value: string | undefined): void;
+  chooseAccent(value: string | undefined): void;
+  chooseLocale(value: string): void;
+}
+const preferences = (window as Window & { ramitaPreferences?: PreferenceControls }).ramitaPreferences;
 function syncHeaderHeight(): void {
   if (!header || menuOpen) return;
   root.style.removeProperty('--header-height');
@@ -14,13 +21,6 @@ function syncHeaderHeight(): void {
   if (height) root.style.setProperty('--header-height', `${height}px`);
 }
 
-const accentIds = {
-  light: ['light-green', 'light-blue', 'light-red', 'light-violet', 'light-black'],
-  dark: ['dark-orange', 'dark-blue', 'dark-fuchsia', 'dark-lime', 'dark-white']
-} as const;
-type Theme = keyof typeof accentIds;
-function safeGet(key: string): string | null { try { return localStorage.getItem(key); } catch { return null; } }
-function safeSet(key: string, value: string): void { try { localStorage.setItem(key, value); } catch { /* The in-memory choice still works. */ } }
 function safeSessionSet(key: string, value: string): void { try { sessionStorage.setItem(key, value); } catch { /* Fragment navigation still works. */ } }
 function safeSessionTake(key: string): string | null { try { const value = sessionStorage.getItem(key); sessionStorage.removeItem(key); return value; } catch { return null; } }
 function focusSection(target: HTMLElement | null, fromKeyboard: boolean): void {
@@ -60,32 +60,29 @@ function scrollToPosition(top: number, focusTarget: HTMLElement | null, fromKeyb
   const fallbackTimer = window.setTimeout(() => { window.removeEventListener('scrollend', onScrollEnd); finish(); }, 2200);
   window.scrollTo({ top: destination, behavior: 'smooth' });
 }
-function currentTheme(): Theme { return root.dataset.theme === 'dark' ? 'dark' : 'light'; }
-function preferredAccent(theme: Theme): string {
-  const saved = safeGet(`ramita-accent-${theme}`);
-  return saved && (accentIds[theme] as readonly string[]).includes(saved) ? saved : accentIds[theme][0];
-}
 function syncAppearance(): void {
-  const theme = currentTheme();
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === root.dataset.theme)));
   document.querySelectorAll<HTMLButtonElement>('[data-accent-choice]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.accentChoice === root.dataset.accent)));
 }
 document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((button) => button.addEventListener('click', () => {
-  const theme = button.dataset.themeChoice === 'dark' ? 'dark' : 'light';
-  root.dataset.theme = theme;
-  root.dataset.accent = preferredAccent(theme);
-  safeSet('ramita-theme', theme);
+  preferences?.chooseTheme(button.dataset.themeChoice);
   syncAppearance();
 }));
 document.querySelectorAll<HTMLButtonElement>('[data-accent-choice]').forEach((button) => button.addEventListener('click', () => {
-  const theme = currentTheme();
-  const choice = button.dataset.accentChoice;
-  if (!choice || !(accentIds[theme] as readonly string[]).includes(choice)) return;
-  root.dataset.accent = choice;
-  safeSet(`ramita-accent-${theme}`, choice);
+  preferences?.chooseAccent(button.dataset.accentChoice);
   syncAppearance();
 }));
-syncAppearance();
+function refreshAppearance(): void {
+  preferences?.refresh();
+  syncAppearance();
+}
+refreshAppearance();
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) refreshAppearance();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshAppearance();
+});
 
 let menuOpen = false;
 let closingPromise: Promise<void> | null = null;
@@ -207,6 +204,7 @@ if (header && menu && trigger && panel && main && footer) {
   panel.querySelectorAll<HTMLAnchorElement>('[data-language-link]').forEach((link) => link.addEventListener('click', (event) => {
     event.preventDefault();
     const destination = `${new URL(link.href).pathname}${window.location.hash}`;
+    preferences?.chooseLocale(link.lang);
     safeSessionSet('ramita-language-navigation-input', event.detail === 0 ? 'keyboard' : 'pointer');
     void closeMenu().then(() => { window.location.href = destination; });
   }));

@@ -84,6 +84,8 @@ Decisión explícita posterior de Ramiro, 2026-09-21: **light predeterminado glo
 
 Los diez valores exactos figuran como especificación activa aprobada en DESIGN.md; el archivo V1 permanece como antecedente.
 
+I2 añade la cookie funcional compartida con prioridad por campo sobre `localStorage`. El portfolio aplica el aspecto en el script temprano y conserva las claves locales como respaldo. El [contrato de integración](WEBADMIN-INTEGRATION.md) define la migración y la compatibilidad con WebAdmin.
+
 Contrato funcional H5 actualizado: MODO y COLOR PRINCIPAL están siempre visibles dentro del menú fullscreen, sin subpanel Aspecto. Elegir Light/Dark o un accent aplica inmediatamente el cambio y mantiene abierto el menú para probar combinaciones. Cerrar al navegar a una sección, al cambiar de idioma y navegar, con Escape, con click/tap fuera o al volver a accionar el trigger. Tab o una mera salida de foco no cierran por sí solos. El cierre animado conserva overlay, foco contenido, fondo inerte y scroll lock hasta finalizar; Escape devuelve foco al trigger y un click/tap fuera no lo roba. Reduced motion usa cierre casi instantáneo.
 
 ## i18n
@@ -105,6 +107,8 @@ sección cuando exista. La identidad y los enlaces internos mantienen el idioma
 de la ruta activa. La elección persiste mediante URL, historial y marcadores;
 no hace falta `localStorage` de idioma. Metadata localizada, canonical propio y
 `hreflang` enlazan las cinco versiones. El copy de las cinco lenguas está aprobado en H4; la integración y QA de rutas son posteriores. La nota de comunicación aparece únicamente en EN/PT/FR/JA, localizada y discreta en About; no se renderiza en ES. Los cinco idiomas mantienen la misma oferta, límites, caso, contacto, metadata y estados.
+
+Desde I2, el selector también guarda la elección explícita en la cookie compartida para el portal público de WebAdmin. El portfolio sigue resolviendo su idioma por la URL.
 
 La fuente local Instrument Sans carece de glifos japoneses según su `cmap` (muestras 日、本、語、あ、ポ). La solución tipográfica H4 fija Noto Sans JP como fallback sólo para caracteres japoneses, con Instrument Sans primero para latín. H6.C sustituye los TTF públicos por WOFF2 autoalojados: Instrument Sans variable 400–700, precargada según la evidencia de CLS H5; Noto Sans JP variable 400–600, sin preload y con subset del corpus JA público actual. Ambas usan `font-display: swap`; Noto sólo se descarga en JA. La fuente Noto oficial, versión 2.004 y licencia OFL, quedó fijada por hash en `qa/h6-build-fonts.py`; el subset se regeneró al aprobar el contenido japonés de LingoHive en H6.E. La verificación local inicial de H6.C está en `qa/h6-font-results.json` y no sustituye las mediciones del deployment real.
 

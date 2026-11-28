@@ -1,5 +1,7 @@
 # DECISIONS.md
 
+2026-11-28 — Ramiro aprueba I2 para compartir la apariencia y el idioma elegido entre el portfolio y el portal público de WebAdmin. El portfolio sigue siendo la referencia visual y mantiene sus rutas estáticas y su navegación. El selector guarda el idioma para uso de WebAdmin. El [contrato](WEBADMIN-INTEGRATION.md) define el formato, la migración y el mantenimiento entre proyectos independientes.
+
 2026-11-02 — Verificación efectiva de medición: Tiempo real de GA4 confirma visita, CTA y copia completada de prueba; no se cuentan como leads. Se protege la salida HTTP consentida mediante callback oficial con límite de 250 ms y fallback independiente, conservando rechazo, clicks modificados y funcionamiento si el tag está bloqueado. QA con destinos simulados, sin consultas reales. No cambia identidad/oferta ni añade dependencias o gastos.
 
 2026-11-02 — Medición orgánica y cierre de acceso a Google: la continuación vincula únicamente la propiedad de dominio ramita.dev con su flujo GA4 y crea una exploración con contacto separado del resto de interacciones. Para conservar atribución SEO sin búsquedas/URLs sensibles, se permite sólo un origen fijo de buscadores conocidos; otros referrers se descartan. Search Console verifica las cinco canonical/indexaciones y una prueba real de obtención de la home; el sitemap actualizado se envía una sola vez por la nueva política de privacidad. Sin cambios DNS, CDN ni servicios pagos. Evidencia, límites y procesamiento pendiente en `docs/ANALYTICS.md`.

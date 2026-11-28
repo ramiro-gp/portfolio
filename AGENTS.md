@@ -12,6 +12,12 @@ Mantener minimalismo, claridad, ausencia de ruido e interacción con propósito.
 
 Antes de modificar código, leer los documentos relevantes de `/docs`.
 
+### Integración con WebAdmin
+
+El portfolio es la referencia visual del ecosistema `ramita.dev`. El portal público de WebAdmin adapta el header, el footer, la tipografía, la iconografía y los controles previstos en el [contrato de integración](docs/WEBADMIN-INTEGRATION.md). Ambos proyectos mantienen repositorios, arquitectura, convenciones y despliegues independientes. El portfolio conserva sus propios estándares y arquitectura.
+
+Al evaluar un cambio relevante de aspecto o preferencias en el portfolio, identificar su impacto en el portal público y documentar qué adaptación de WebAdmin corresponde. La administración privada de WebAdmin queda fuera de la integración.
+
 ## 2. Orden de autoridad
 
 1. Pedido explícito más reciente del usuario.

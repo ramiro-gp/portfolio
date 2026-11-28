@@ -1,5 +1,6 @@
 ---
 import { copy, localeCodes, routes, type LocaleCode } from '../content/locales';
+import preferenceScript from '../scripts/preferences.js?raw';
 import '../styles/global.css';
 
 const { locale } = Astro.props as { locale: LocaleCode };
@@ -82,19 +83,7 @@ const webpage = {
     {locale === 'es' && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
     <script type="application/ld+json" set:html={JSON.stringify(webpage)} />
     {services.map((service) => <script type="application/ld+json" set:html={JSON.stringify(service)} />)}
-    <script is:inline>
-      (() => {
-        try {
-          const theme = localStorage.getItem('ramita-theme');
-          const next = theme === 'dark' ? 'dark' : 'light';
-          const key = next === 'dark' ? 'ramita-accent-dark' : 'ramita-accent-light';
-          const allowed = next === 'dark' ? ['dark-orange','dark-blue','dark-fuchsia','dark-lime','dark-white'] : ['light-green','light-blue','light-red','light-violet','light-black'];
-          const accent = localStorage.getItem(key);
-          document.documentElement.dataset.theme = next;
-          document.documentElement.dataset.accent = accent && allowed.includes(accent) ? accent : allowed[0];
-        } catch { /* CSS defaults remain usable. */ }
-      })();
-    </script>
+    <script is:inline set:html={preferenceScript}></script>
   </head>
   <body>
     <slot />
