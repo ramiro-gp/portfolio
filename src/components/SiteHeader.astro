@@ -24,7 +24,7 @@ const accents = [
       <summary class="menu-trigger" aria-controls="site-menu" data-close-label={t.closeMenu}><span data-menu-label>{t.menu}</span><span class="menu-glyph" aria-hidden="true"></span></summary>
       <div class="menu-panel" id="site-menu" role="group" aria-label={t.navLabel}>
         <nav class="menu-navigation" aria-label={t.navLabel}>
-          {ids.map((id, index) => <a href={`#${id}`} data-section-link><span class="menu-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} /</span><span>{t.nav[index]}</span></a>)}
+          {ids.map((id, index) => <a href={`#${id}`} data-section-link>{t.nav[index]}</a>)}
         </nav>
         <div class="menu-bottom">
           <div class="menu-contact">

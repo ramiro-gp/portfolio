@@ -7,6 +7,16 @@ Actualización de soporte SEO/medición autorizada el 2026-11-02: conservar iden
 Fuente de verdad para experiencia visual e interactiva aprobada. V2-H3 aprueba el UX comercial documentado abajo; V2-H4 aprueba el copy de cinco idiomas y el sistema visual estático; V2-H5 cierra la implementación funcional. H6.B fija el par exacto de capturas de Residencias. H6.E integra LingoHive después de Residencias con capturas reales, copy aprobado y créditos visibles, manteniendo el sistema editorial y la ruta aprobada. Las exclusiones de LingoHive en wireframes y auditorías H3 describen aquel estado histórico.
 El diseño debe ayudar a entender servicios, generar confianza, demostrar capacidad y contactar. La identidad sigue siendo personal.
 
+### Servicios y Proyectos — 2026-11-29
+
+Los títulos de sección y los enlaces del menú se presentan sin prefijos numéricos. Servicios muestra tres tarjetas de altura natural con título y descripción, en una columna móvil y tres columnas desde 768 px. Se retiran la introducción y el bloque complementario visibles de ese apartado. El foco de teclado se indica en el título de destino.
+
+Proyectos conserva el contador y los controles del carrusel. Las capturas de las tarjetas permanecen fijas al mover el cursor. Debajo, Rediseños muestra Acacias Apart con un cuadro de escritorio y otro de celular. Cada cuadro empieza al 50 %, con Antes a la izquierda y Después a la derecha. La división responde al arrastre, al toque y al teclado. Con JavaScript desactivado se conserva la vista partida al 50 %. Las vistas se apilan en pantallas estrechas.
+
+La línea continua cruza en los espacios superior e inferior de Servicios, bordea las tarjetas y continúa hasta el final de Rediseños antes del giro hacia Ramiro.
+
+El título Acacias Apart enlaza al sitio del proyecto. Contacto se presenta con altura natural en escritorio y móvil, con el título cerca del comienzo de la sección.
+
 ### Ajustes del carrusel — 2026-10-30, cuarta revisión
 
 Ramiro solicita aprovechar el espacio desktop con tarjetas apaisadas y capturas desktop, reducir la superposición y equilibrar el conjunto visible en móvil, quitar el nombre dentro de las tarjetas, agregar hover 3D leve dependiente del cursor y retirar las líneas públicas de diseño/desarrollo (incluida la de Juan Galache de Toro). Estas instrucciones sustituyen las reglas anteriores sobre formato único vertical, captions y créditos visibles. Los hechos de autoría y colaboración permanecen en PROJECTS.md; no se reatribuye el diseño de LingoHive a Ramiro.

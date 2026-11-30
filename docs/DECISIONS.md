@@ -1,5 +1,9 @@
 # DECISIONS.md
 
+2026-11-29 — Ramiro elimina la numeración del menú, las secciones y Servicios, y permite conservar el contador de Proyectos. Define tres tarjetas de servicios de altura natural, retira el tilt de las capturas del carrusel e incorpora Acacias Apart en Rediseños con un comparador de escritorio y otro de celular iniciados a la mitad.
+
+2026-11-29 — Tras revisar los cambios, Ramiro pide enlazar Acacias Apart al sitio del proyecto y dar altura natural a Contacto. Solicita un seguimiento mensual del SEO con aviso previo de las modificaciones propuestas en la web.
+
 2026-11-28 — Ramiro aprueba I2 para compartir la apariencia y el idioma elegido entre el portfolio y el portal público de WebAdmin. El portfolio sigue siendo la referencia visual y mantiene sus rutas estáticas y su navegación. El selector guarda el idioma para uso de WebAdmin. El [contrato](WEBADMIN-INTEGRATION.md) define el formato, la migración y el mantenimiento entre proyectos independientes.
 
 2026-11-02 — Verificación efectiva de medición: Tiempo real de GA4 confirma visita, CTA y copia completada de prueba; no se cuentan como leads. Se protege la salida HTTP consentida mediante callback oficial con límite de 250 ms y fallback independiente, conservando rechazo, clicks modificados y funcionamiento si el tag está bloqueado. QA con destinos simulados, sin consultas reales. No cambia identidad/oferta ni añade dependencias o gastos.

@@ -4,7 +4,7 @@ const { locale } = Astro.props as { locale: LocaleCode };
 const t = copy[locale];
 ---
 <section class="section contact rail" id="contacto" tabindex="-1" aria-labelledby="contact-title" data-line-anchor="contact">
-  <div class="section-heading" data-reveal><span class="section-index" aria-hidden="true">05 /</span><h2 id="contact-title">{t.contactTitle}</h2></div>
+  <div class="section-heading" data-reveal><h2 id="contact-title">{t.contactTitle}</h2></div>
   <div class="contact-data" data-reveal>
     <div class="contact-row email-row">
       <a class="email" href="mailto:ramirogperucho@gmail.com">ramirogperucho<wbr />@gmail.com</a>

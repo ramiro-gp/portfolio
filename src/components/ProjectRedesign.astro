@@ -1,0 +1,81 @@
+---
+import { copy, type LocaleCode } from '../content/locales';
+import { projectCopy } from '../content/projects';
+
+const { locale } = Astro.props as { locale: LocaleCode };
+const t = copy[locale];
+const labels = projectCopy[locale].comparison;
+const projectName = 'Acacias Apart';
+const views = [
+  { id: 'desktop', label: labels.desktop, width: 1440, height: 900 },
+  { id: 'mobile', label: labels.mobile, width: 390, height: 844 }
+];
+---
+<section class="project-redesign" aria-labelledby="redesigns-title" data-project-tail>
+  <header class="redesign-heading">
+    <h3 id="redesigns-title">{t.services[2].title}</h3>
+    <h4><a href="https://www.acaciasapart.com.ar/" target="_blank" rel="noopener noreferrer">{projectName}</a></h4>
+  </header>
+  <div class="redesign-comparisons">
+    {views.map(({ id, label, width, height }) => (
+      <figure class={`redesign-view redesign-view-${id}`}>
+        <figcaption>{label}</figcaption>
+        <div class="comparison-labels" aria-hidden="true"><span>{labels.before}</span><span>{labels.after}</span></div>
+        <div class="comparison-frame" data-comparison>
+          <img class="comparison-after" src={`/images/acacias-${id}-after.webp`} width={width} height={height} loading="lazy" decoding="async" alt={`${projectName} · ${label} · ${labels.after}`} draggable="false" />
+          <img class="comparison-before" src={`/images/acacias-${id}-before.webp`} width={width} height={height} loading="lazy" decoding="async" alt={`${projectName} · ${label} · ${labels.before}`} draggable="false" />
+          <span class="comparison-divider" aria-hidden="true"></span>
+          <span class="comparison-handle" aria-hidden="true">↔</span>
+          <input class="sr-only" type="range" min="0" max="100" value="50" aria-label={`${labels.compare} · ${projectName} · ${label}`} data-before={labels.before} data-after={labels.after} hidden />
+        </div>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  const percent = new Intl.NumberFormat(document.documentElement.lang, { style: 'percent' });
+
+  document.querySelectorAll<HTMLElement>('[data-comparison]').forEach((frame) => {
+    const range = frame.querySelector<HTMLInputElement>('input[type="range"]');
+    if (!range) return;
+
+    const update = () => {
+      const value = range.valueAsNumber / 100;
+      frame.style.setProperty('--split', `${range.value}%`);
+      range.setAttribute('aria-valuetext', `${range.dataset.before} ${percent.format(value)}, ${range.dataset.after} ${percent.format(1 - value)}`);
+    };
+    const moveTo = (clientX: number, bounds: DOMRect) => {
+      range.valueAsNumber = Math.round((clientX - bounds.left) / bounds.width * 100);
+      update();
+    };
+    let drag: { id: number; startX: number; bounds: DOMRect; moved: boolean } | null = null;
+
+    frame.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || drag) return;
+      drag = { id: event.pointerId, startX: event.clientX, bounds: frame.getBoundingClientRect(), moved: event.pointerType === 'mouse' };
+      frame.setPointerCapture(event.pointerId);
+      if (drag.moved) {
+        event.preventDefault();
+        range.focus({ preventScroll: true });
+        moveTo(event.clientX, drag.bounds);
+      }
+    });
+    frame.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.moved && Math.abs(event.clientX - drag.startX) < 5) return;
+      drag.moved = true;
+      moveTo(event.clientX, drag.bounds);
+    });
+    frame.addEventListener('pointerup', (event) => {
+      if (drag?.id === event.pointerId) moveTo(event.clientX, drag.bounds);
+    });
+    frame.addEventListener('lostpointercapture', (event) => {
+      if (drag?.id === event.pointerId) drag = null;
+    });
+    range.addEventListener('input', update);
+    update();
+    range.hidden = false;
+    frame.setAttribute('data-interactive', '');
+  });
+</script>

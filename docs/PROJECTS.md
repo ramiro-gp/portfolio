@@ -21,6 +21,12 @@ Las auditorías técnicas describen la versión observada entonces; V2-H0 no rep
 Los permisos confirmados se conservan. Antes de publicar se verifica el estado y la vigencia de assets/claims.
 Las etiquetas V1 siguientes son resultados históricos, no decisiones de inclusión en V2.
 
+## Acacias Apart — Rediseños, 2026-11-29
+
+Ramiro solicita incorporar el rediseño de `acaciasapart.com.ar` y proporciona las cuatro capturas. La comparación usa la primera pantalla de la portada en escritorio (1440 × 900) y celular (390 × 844). Los PNG originales se conservan en el repositorio de Acacias Apart. El portfolio utiliza los cuatro derivados `public/images/acacias-{desktop,mobile}-{before,after}.webp`. El par Después proviene del entorno local documentado en `after-manifest.json`. En el portfolio se presenta como evidencia del rediseño.
+
+El título del caso enlaza a <https://www.acaciasapart.com.ar/> por pedido de Ramiro. El 2026-11-29 la URL devolvió HTTP 200, canonical propia y la portada rediseñada.
+
 ## Actualización de portfolio — 2026-10-30
 
 Cuarta revisión, instrucción pública posterior: Ramiro pide retirar las líneas redundantes «Diseño y desarrollo: Ramiro Garcia» y los créditos explícitos del resumen de LingoHive en su portfolio; señala que el propio deployment de LingoHive muestra el crédito de diseño. Se retiran del panel y fallback, sin cambiar los hechos documentados: Juan Galache de Toro definió diseño/identidad visual de LingoHive y Ramiro realizó el desarrollo web. No se publica un claim de autoría integral de Ramiro sobre ese diseño. Esta instrucción sustituye el requisito previo de crédito visible en ramita.dev. Las capturas desktop reales vuelven a usarse en tarjetas apaisadas desde 1280 px útiles; las tarjetas verticales siguen usando las capturas mobile correspondientes.

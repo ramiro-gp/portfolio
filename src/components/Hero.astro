@@ -5,7 +5,6 @@ const t = copy[locale];
 const fallback = `${t.heroPrefix}${t.fallbackWord}${t.heroSuffix}`;
 ---
 <section class="hero rail" id="inicio" tabindex="-1" aria-labelledby="hero-title" data-line-anchor="hero">
-  <span class="section-index" aria-hidden="true">01 /</span>
   <h1 id="hero-title" data-hero>
     <span class="sr-only">{fallback}</span>
     <span aria-hidden="true">{t.heroPrefix}<span class="word-slot" data-word-slot data-words={JSON.stringify(t.heroWords)}><span class="word-reserve">{t.heroWords.map((word) => <span>{word}</span>)}</span><span class="word-current" data-word-current>{t.fallbackWord}</span></span>{t.heroSuffix}</span>

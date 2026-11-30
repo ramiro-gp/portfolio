@@ -16,8 +16,7 @@ export type Copy = {
   accentNames: [string, string, string, string, string, string, string, string, string, string];
   heroPrefix: string; heroSuffix: string; heroWords: [string, string, string, string, string, string]; fallbackWord: string;
   heroCopy: string; cta: string;
-  servicesIntro: string; services: [{ title: string; body: string }, { title: string; body: string }, { title: string; body: string }];
-  capabilities: [string, string, string];
+  services: [{ title: string; body: string }, { title: string; body: string }, { title: string; body: string }];
   caseState: string; viewSite: string; caseContext: string; caseSolution: string; caseCapabilities: string;
   desktopCaption: string; mobileCaption: string; desktopAlt: string; mobileAlt: string;
   lingohive: {
@@ -39,16 +38,10 @@ export const copy: Record<LocaleCode, Copy> = {
     heroPrefix: 'Diseño y desarrollo de webs para tu ', heroSuffix: '',
     heroWords: ['servicio', 'proyecto', 'marca', 'producto', 'portfolio', 'campaña'], fallbackWord: 'proyecto',
     heroCopy: 'Soy Ramiro Garcia. Trabajo con vos desde la definición hasta la publicación de tu web.', cta: 'Hablemos de tu proyecto',
-    servicesIntro: 'Una web nueva o una que necesita cambiar. El punto de partida es entender qué necesitás y definir el alcance.',
     services: [
       { title: 'Sitios institucionales', body: 'Para presentar tu actividad, explicar tus servicios y reunir la información de contacto en una web clara, tanto en computadora como en celular.' },
       { title: 'Landing pages', body: 'Para un servicio, campaña o lanzamiento que necesita una página enfocada en explicar una propuesta y orientar al visitante hacia una acción principal.' },
       { title: 'Rediseños', body: 'Para una web que necesita mejorar su estructura, diseño o adaptación a celulares. Primero evalúo si conviene trabajar sobre la base actual o reconstruirla.' }
-    ],
-    capabilities: [
-      'Según el alcance, puedo integrar adaptación a celulares, formularios y otras herramientas, SEO técnico, cuidado de la velocidad de carga y publicación.',
-      'Para negocios locales, también se puede trabajar en el Perfil de Empresa de Google. Además, preparo la estructura y el contenido para buscadores y asistentes de IA, sin prometer visibilidad.',
-      '¿Ya tenés un diseño? Lo vemos y me encargo del desarrollo, revisando las pantallas y los comportamientos necesarios.'
     ],
     caseState: 'Sitio institucional · En desarrollo', viewSite: 'Ver sitio',
     caseContext: 'Una web para reunir al grupo y sus dos sedes: Casa San Juan y Casa Boedo. Ese fue el requerimiento inicial. Casa San Juan está operativa; Casa Boedo figura como próxima apertura.',
@@ -90,16 +83,10 @@ export const copy: Record<LocaleCode, Copy> = {
     heroPrefix: 'Web design and development for your ', heroSuffix: '',
     heroWords: ['service', 'project', 'brand', 'product', 'portfolio', 'campaign'], fallbackWord: 'project',
     heroCopy: 'I’m Ramiro Garcia. I work with you from defining your website through to its launch.', cta: 'Let’s talk about your project',
-    servicesIntro: 'A new website, or an existing one that needs a rethink. The starting point is to understand what you need and define the scope.',
     services: [
       { title: 'Institutional websites', body: 'To present your activity, explain your services and bring your contact details together in a clear website, on both desktop and mobile.' },
       { title: 'Landing pages', body: 'For a service, campaign or launch that needs a focused page to explain a proposal and guide visitors toward one main action.' },
       { title: 'Redesigns', body: 'For a website that needs a better structure, design or mobile experience. I first assess whether it makes sense to build on the current site or rebuild it.' }
-    ],
-    capabilities: [
-      'Depending on the scope, I can also take care of mobile responsiveness, forms and other tools, technical SEO, page speed and publishing.',
-      'For local businesses, a project may also include work on their Google Business Profile. I also prepare the structure and content for search engines and AI assistants, without promising visibility.',
-      'Already have a design? Let’s review it together, and I’ll handle the development after checking the screens and interactions involved.'
     ],
     caseState: 'Institutional website · In development', viewSite: 'View website',
     caseContext: 'A website to bring the group and its two residences, Casa San Juan and Casa Boedo, together. That was the initial requirement. Casa San Juan is operating; Casa Boedo is presented as opening soon.',
@@ -138,16 +125,10 @@ export const copy: Record<LocaleCode, Copy> = {
     heroPrefix: 'Design e desenvolvimento web para ', heroSuffix: '',
     heroWords: ['seu serviço', 'seu projeto', 'sua marca', 'seu produto', 'seu portfólio', 'sua campanha'], fallbackWord: 'seu projeto',
     heroCopy: 'Sou Ramiro Garcia. Trabalho com você desde a definição até a publicação do seu site.', cta: 'Vamos conversar sobre seu projeto',
-    servicesIntro: 'Um site novo ou um que precisa mudar. O ponto de partida é entender o que você precisa e definir o escopo.',
     services: [
       { title: 'Sites institucionais', body: 'Para apresentar sua atividade, explicar seus serviços e reunir as informações de contato em um site claro, tanto no computador quanto no celular.' },
       { title: 'Landing pages', body: 'Para um serviço, campanha ou lançamento que precisa de uma página focada em explicar uma proposta e orientar o visitante para uma ação principal.' },
       { title: 'Redesigns', body: 'Para um site que precisa melhorar a estrutura, o design ou a responsividade. Primeiro avalio se vale trabalhar sobre a base atual ou reconstruí-la.' }
-    ],
-    capabilities: [
-      'Conforme o escopo, também posso cuidar da adaptação para celulares, de formulários e outras ferramentas, do SEO técnico, da velocidade de carregamento e da publicação.',
-      'Para negócios locais, também é possível trabalhar no Perfil da Empresa no Google. Além disso, preparo a estrutura e o conteúdo para mecanismos de busca e assistentes de IA, sem prometer visibilidade.',
-      'Já tem um design? Podemos analisar juntos, e eu cuido do desenvolvimento depois de revisar as telas e as interações necessárias.'
     ],
     caseState: 'Site institucional · Em desenvolvimento', viewSite: 'Ver site',
     caseContext: 'Um site para reunir o grupo e suas duas residências, Casa San Juan e Casa Boedo. Esse foi o pedido inicial. Casa San Juan está em funcionamento; Casa Boedo é apresentada como futura inauguração.',
@@ -186,16 +167,10 @@ export const copy: Record<LocaleCode, Copy> = {
     heroPrefix: 'Conception et développement web pour votre ', heroSuffix: '',
     heroWords: ['service', 'projet', 'marque', 'produit', 'portfolio', 'campagne'], fallbackWord: 'projet',
     heroCopy: 'Je suis Ramiro Garcia. Je travaille avec vous de la définition de votre site jusqu’à sa mise en ligne.', cta: 'Parlons de votre projet',
-    servicesIntro: 'Un nouveau site, ou un site qui doit évoluer. La première étape consiste à comprendre vos besoins et à définir le périmètre.',
     services: [
       { title: 'Sites institutionnels', body: 'Pour présenter votre activité, expliquer vos services et réunir vos coordonnées sur un site clair, sur ordinateur comme sur mobile.' },
       { title: 'Landing pages', body: 'Pour un service, une campagne ou un lancement qui demande une page centrée sur la présentation d’une offre et une action principale pour le visiteur.' },
       { title: 'Refontes', body: 'Pour un site dont la structure, le design ou l’affichage sur mobile doit être amélioré. J’évalue d’abord s’il vaut mieux partir de l’existant ou le reconstruire.' }
-    ],
-    capabilities: [
-      'Selon le périmètre, je peux aussi intégrer l’adaptation mobile, des formulaires et d’autres outils, le référencement technique, l’optimisation de la vitesse de chargement et la mise en ligne.',
-      'Pour les entreprises locales, il est aussi possible de travailler sur leur fiche d’établissement Google. Je prépare également la structure et le contenu pour les moteurs de recherche et les assistants IA, sans promettre de visibilité.',
-      'Vous avez déjà un design ? Nous pouvons l’examiner ensemble, puis je prends en charge le développement après avoir vérifié les écrans et les interactions à prévoir.'
     ],
     caseState: 'Site institutionnel · En développement', viewSite: 'Voir le site',
     caseContext: 'Un site réunissant le groupe et ses deux résidences, Casa San Juan et Casa Boedo. C’était la demande initiale. Casa San Juan est en activité ; Casa Boedo est présentée comme ouvrant prochainement.',
@@ -234,16 +209,10 @@ export const copy: Record<LocaleCode, Copy> = {
     heroPrefix: '', heroSuffix: 'のためのウェブデザイン・開発',
     heroWords: ['サービス', 'プロジェクト', 'ブランド', '製品', 'ポートフォリオ', 'キャンペーン'], fallbackWord: 'プロジェクト',
     heroCopy: 'Ramiro Garcia です。ウェブサイトの構想を定めるところから公開まで、一緒に取り組みます。', cta: 'プロジェクトについて相談する',
-    servicesIntro: '新しくウェブサイトを作る場合も、既存サイトを変える場合も。まず必要なことを理解し、対応範囲を決めます。',
     services: [
       { title: '企業・団体サイト', body: '活動やサービスを紹介し、連絡先を分かりやすくまとめるウェブサイトを制作します。パソコンでもスマートフォンでも使いやすくします。' },
       { title: 'ランディングページ', body: 'サービス、キャンペーン、新しい取り組みについて、内容を明確に伝え、訪問者を一つの主な行動へ導くページです。' },
       { title: 'リニューアル', body: '構成、デザイン、スマートフォンでの表示を改善したいサイト向けです。既存の基盤を生かすか、作り直すかを最初に検討します。' }
-    ],
-    capabilities: [
-      '対応範囲に応じて、スマートフォンでの表示調整、フォームなどの機能、テクニカルSEO、読み込み速度への配慮、公開まで対応します。',
-      '地域の事業者向けには、Google ビジネス プロフィールの設定や改善も可能です。また、検索エンジンやAIアシスタントに向けた情報構成とコンテンツも整えますが、検索結果での表示や露出を保証するものではありません。',
-      'すでにデザインがありますか？一緒に確認し、必要な画面や動きを整理したうえで、開発を担当します。'
     ],
     caseState: '施設紹介サイト · 開発中', viewSite: 'サイトを見る',
     caseContext: 'グループと二つの施設、Casa San Juan と Casa Boedo を一つのサイトにまとめることが、当初の依頼でした。Casa San Juan は運営中で、Casa Boedo は開設予定として紹介されています。',

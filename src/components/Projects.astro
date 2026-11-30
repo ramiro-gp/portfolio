@@ -1,6 +1,7 @@
 ---
 import { copy, type LocaleCode } from '../content/locales';
 import { projectCopy } from '../content/projects';
+import ProjectRedesign from './ProjectRedesign.astro';
 const { locale } = Astro.props as { locale: LocaleCode };
 const t = copy[locale];
 const p = projectCopy[locale];
@@ -12,8 +13,8 @@ const projects = [
 ];
 ---
 <section class="section projects project-showcase rail" id="proyectos" tabindex="-1" aria-labelledby="projects-title" data-line-anchor="projects" data-project-showcase style={`--project-count:${projects.length}`}>
-  <div class="section-heading" data-reveal><span class="section-index" aria-hidden="true">03 /</span><h2 id="projects-title">{t.nav[2]}</h2></div>
-  <div class="project-scene" data-project-tail>
+  <div class="section-heading" data-reveal><h2 id="projects-title">{t.nav[2]}</h2></div>
+  <div class="project-scene">
     <div class="project-stage" data-project-stage>
     <ul class="project-deck" data-project-deck aria-label={p.selectLabel}>
       {projects.map((project, index) => (
@@ -63,4 +64,5 @@ const projects = [
       </div>
     </div>
   </div>
+  <ProjectRedesign locale={locale} />
 </section>

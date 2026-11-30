@@ -1,5 +1,11 @@
 # SEO de ramita.dev — auditoría 2026-10-19 y publicación 2026-10-20
 
+## Seguimiento mensual — 2026-11-29
+
+Seguimiento programado en Codex para el día 5 de cada mes a las 10:00 de Buenos Aires. Compara el mes calendario cerrado con el anterior en Search Console y usa GA4 para señales de intención de contacto orgánico cuando hay acceso. Prioriza diseño web freelance en Argentina, sitios institucionales, diseño de landing pages y rediseño web. Las propuestas de copy o cambios técnicos se presentan a Ramiro antes de implementarlas.
+
+Primera comprobación pública: las cinco páginas comerciales devolvieron HTTP 200 con canonical propia y alternancias `hreflang` ES, EN, PT, FR, JA y `x-default`. `robots.txt` declara el sitemap, que enumera las cinco páginas comerciales y Privacidad. Las muestras `www` y `/en/index.html` devolvieron 301 hacia `/en/` canónica. La consulta de datos privados no pudo renovarse en esta revisión. El último dato documentado sigue en [ANALYTICS.md](ANALYTICS.md), separado de esta comprobación pública.
+
 Actualización activa: [auditoría, investigación, implementación y medición del 02/11/2026](SEO-2026-11.md). Conserva este documento como evidencia histórica; no interpretar sus estados de cuentas o mediciones como una consulta actual. La misión nueva autoriza SEO, medición con consentimiento y publicación, sin cambiar posicionamiento ni identidad visual.
 
 Fecha local: Argentina. Los JSON conservan timestamps UTC. La auditoría del 19 se autorizó mediante `docs/prompts/Prompt_SEO.md`. La misión de cierre posterior autoriza publicación selectiva en Hostinger, backups, `.htaccess`, QA y commit SEO sin trabajo ajeno. El propietario completó las verificaciones DNS; el agente no cambió DNS.

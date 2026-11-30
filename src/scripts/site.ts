@@ -300,9 +300,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
   let selected = 0;
   let gesture: { id: number; x: number; y: number } | null = null;
   const compactDeck = window.matchMedia('(max-width:1023px)');
-  const fineProjectPointer = window.matchMedia('(hover:hover) and (pointer:fine)');
-  const tiltResets: Array<() => void> = [];
-  const resetProjectTilts = () => tiltResets.forEach((reset) => reset());
   let centerFrame = 0;
   const centerProjectStack = () => {
     centerFrame = 0;
@@ -322,7 +319,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
     if (!centerFrame) centerFrame = requestAnimationFrame(centerProjectStack);
   };
   const selectProject = (index: number) => {
-    resetProjectTilts();
     selected = (index + projectCards.length) % projectCards.length;
     projectCards.forEach((card, position) => {
       const depth = (position - selected + projectCards.length) % projectCards.length;
@@ -338,35 +334,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
   projectCardButtons.forEach((button, index) => {
     button.addEventListener('click', () => selectProject(index));
     button.addEventListener('focus', () => { if (!gesture && selected !== index) selectProject(index); });
-    let bounds: DOMRect | null = null;
-    let tiltFrame = 0;
-    let tiltX = 0;
-    let tiltY = 0;
-    const resetTilt = () => {
-      cancelAnimationFrame(tiltFrame);
-      tiltFrame = 0;
-      bounds = null;
-      button.style.removeProperty('--tilt-x');
-      button.style.removeProperty('--tilt-y');
-    };
-    tiltResets.push(resetTilt);
-    button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && fineProjectPointer.matches && !reduceMotion.matches) bounds = button.getBoundingClientRect();
-    });
-    button.addEventListener('pointermove', (event) => {
-      if (!bounds || gesture || event.pointerType !== 'mouse' || reduceMotion.matches || !fineProjectPointer.matches) return;
-      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-      tiltX = (.5 - y) * 4;
-      tiltY = (x - .5) * 5;
-      if (!tiltFrame) tiltFrame = requestAnimationFrame(() => {
-        tiltFrame = 0;
-        button.style.setProperty('--tilt-x', `${tiltX}deg`);
-        button.style.setProperty('--tilt-y', `${tiltY}deg`);
-      });
-    });
-    button.addEventListener('pointerleave', resetTilt);
-    button.addEventListener('blur', resetTilt);
   });
   projectSelectors.forEach((button, index) => button.addEventListener('click', () => selectProject(index)));
   projectShowcase.querySelector('[data-project-previous]')?.addEventListener('click', () => selectProject(selected - 1));
@@ -382,7 +349,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
   let suppressClickUntil = 0;
   projectStage.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;
-    resetProjectTilts();
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
   window.addEventListener('pointerup', (event) => {
@@ -400,8 +366,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
     event.preventDefault();
     event.stopImmediatePropagation();
   }, true);
-  reduceMotion.addEventListener('change', resetProjectTilts);
-  fineProjectPointer.addEventListener('change', resetProjectTilts);
   window.addEventListener('resize', scheduleProjectCenter, { passive: true });
   compactDeck.addEventListener('change', scheduleProjectCenter);
   projectDeck.addEventListener('transitionend', (event) => {
@@ -418,16 +382,6 @@ if (projectShowcase && projectDeck && projectStage && projectControls && project
   selectProject(0);
   scheduleProjectCenter();
 }
-
-function evaluateSticky(): void {
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-service-panel]'));
-  const usable = window.innerHeight - (header?.getBoundingClientRect().height || 72) - 48;
-  root.classList.toggle('sticky-services', !reduceMotion.matches && window.innerWidth >= 1024 && window.innerHeight >= 700 && panels.length === 3 && panels.every((panel) => panel.scrollHeight <= usable));
-}
-evaluateSticky();
-window.addEventListener('resize', evaluateSticky, { passive: true });
-reduceMotion.addEventListener('change', evaluateSticky);
-document.fonts?.ready.then(evaluateSticky);
 
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
@@ -471,7 +425,8 @@ if (cursor && finePointer.matches && !reduceMotion.matches) {
     const aboutBox = aboutScene?.getBoundingClientRect();
     cursor.classList.toggle('is-hover', !!(target instanceof Element && target.closest('a,button,summary')));
     cursor.classList.toggle('is-inverse', !!(!header?.hasAttribute('data-open') && aboutBox && y >= aboutBox.top && y <= aboutBox.bottom));
-    cursor.classList.toggle('is-on-accent', !!(target instanceof Element && target.closest('.cta')));
+    cursor.classList.toggle('is-on-accent', !!target?.closest('.cta'));
+    cursor.classList.toggle('is-over-comparison', !!target?.closest('[data-comparison][data-interactive]'));
   };
   const scheduleContext = () => { if (!contextFrame) contextFrame = requestAnimationFrame(() => { contextFrame = 0; refreshContext(); }); };
   document.addEventListener('pointermove', (event) => {
@@ -509,19 +464,14 @@ const inverseEndPulse = svg?.querySelector<SVGCircleElement>('[data-line-inverse
 const inverseEndGroup = svg?.querySelector<SVGGElement>('[data-line-inverse-end-group]');
 const startCue = document.querySelector<HTMLElement>('[data-line-start]');
 const anchors = ['hero', 'services', 'projects', 'about', 'contact'].map((name) => document.querySelector<HTMLElement>(`[data-line-anchor="${name}"]`));
-const serviceIntro = document.querySelector<HTMLElement>('.services .section-intro');
-const serviceStack = document.querySelector<HTMLElement>('[data-service-stack]');
-const firstServicePanel = serviceStack?.querySelector<HTMLElement>('[data-service-panel]');
-const servicePanels = Array.from(serviceStack?.querySelectorAll<HTMLElement>('[data-service-panel]') || []);
-const landingTitle = servicePanels[1]?.querySelector<HTMLElement>('h3');
-const finalServicePanel = servicePanels.at(-1);
-const capabilities = document.querySelector<HTMLElement>('.services .capabilities');
+const servicesHeading = document.querySelector<HTMLElement>('.services .section-heading');
+const serviceGrid = document.querySelector<HTMLElement>('.services .service-grid');
 const projectsHeading = document.querySelector<HTMLElement>('.projects .section-heading');
-const projectTail = Array.from(document.querySelectorAll<HTMLElement>('.projects [data-project-tail]')).at(-1);
+const projectTail = document.querySelector<HTMLElement>('.projects [data-project-tail]');
 const aboutHeading = document.querySelector<HTMLElement>('.about .profile .section-heading');
 const contactHeading = document.querySelector<HTMLElement>('.contact .section-heading');
 const backToTop = document.querySelector<HTMLElement>('[data-back-to-top]');
-if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode && endNode && startPulse && endPulse && endGroup && inverseStartNode && inverseEndNode && inverseStartPulse && inverseEndPulse && inverseEndGroup && serviceIntro && serviceStack && firstServicePanel && servicePanels.length === 3 && landingTitle && finalServicePanel && capabilities && projectsHeading && projectTail && aboutHeading && contactHeading && backToTop && anchors.every(Boolean)) {
+if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode && endNode && startPulse && endPulse && endGroup && inverseStartNode && inverseEndNode && inverseStartPulse && inverseEndPulse && inverseEndGroup && servicesHeading && serviceGrid && projectsHeading && projectTail && aboutHeading && contactHeading && backToTop && anchors.every(Boolean)) {
   type Milestone = { name: string; scroll: number; distance: number };
   let length = 1, scrollFrame = 0, geometryFrame = 0;
   let milestones: Milestone[] = [];
@@ -573,9 +523,8 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
     const projects = box(anchors[2]!);
     const about = box(anchors[3]!);
     const contact = box(anchors[4]!);
-    const intro = box(serviceIntro!);
-    const stack = box(serviceStack!);
-    const lowerText = box(capabilities!);
+    const serviceTitle = box(servicesHeading!);
+    const serviceCards = box(serviceGrid!);
     const projectTitle = box(projectsHeading!);
     const projectsEnd = box(projectTail!);
     const aboutTitle = box(aboutHeading!);
@@ -584,7 +533,14 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
     const width = document.documentElement.clientWidth;
     const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
     const maxScroll = Math.max(0, height - innerHeight);
+    // Keep scroll room for the last turns when Contact is shorter than the viewport.
+    const capClosingScroll = (scroll: number, remaining: number) => Math.min(scroll, maxScroll - innerHeight * remaining);
     const compact = width < 1024;
+    const servicesGap = Math.max(0, serviceTitle.top - services.top);
+    const projectsGap = Math.max(0, projectTitle.top - serviceCards.bottom);
+    const servicesTurnY = services.top + servicesGap / 2;
+    const projectsTurnY = serviceCards.bottom + projectsGap / 2;
+    const servicesMiddleY = serviceCards.top + serviceCards.height / 2;
     inverseClip!.setAttribute('x', String(about.left));
     inverseClip!.setAttribute('y', String(about.top));
     inverseClip!.setAttribute('width', String(Math.max(0, about.right - about.left)));
@@ -618,20 +574,14 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
       const leftX = corridorInset;
       const rightX = Math.min(width - lineHalf - 1, width - corridorInset);
       const radiusForGap = (gap: number) => Math.max(1, Math.min(22, gap * .22, (rightX - leftX) * .12));
-      const firstPanel = box(firstServicePanel!);
-      const servicesGap = Math.max(0, firstPanel.top - intro.bottom);
-      const projectsGap = Math.max(0, projectTitle.top - lowerText.bottom);
       const aboutGap = Math.max(0, aboutTitle.top - projectsEnd.bottom);
       const contactGap = Math.max(0, contactTitle.top - about.bottom);
-      const servicesTurnY = intro.bottom + servicesGap / 2;
-      const projectsTurnY = lowerText.bottom + projectsGap / 2;
       const aboutTurnY = projectsEnd.bottom + aboutGap / 2;
       const contactTurnY = about.bottom + contactGap / 2;
       const servicesRadius = radiusForGap(servicesGap);
       const projectsRadius = radiusForGap(projectsGap);
       const aboutRadius = radiusForGap(aboutGap);
       const contactRadius = radiusForGap(contactGap);
-      const stackMiddleY = stack.top + stack.height / 2;
       const projectsMiddleY = projects.top + projects.height / 2;
       const aboutMiddleY = about.top + about.height / 2;
       d = 'M ' + startX + ' ' + startY;
@@ -640,10 +590,8 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
       mark('services-transition', servicesTurnY - innerHeight * .55);
       add('Q ' + startX + ' ' + servicesTurnY + ' ' + (startX - servicesRadius) + ' ' + servicesTurnY + ' H ' + (leftX + servicesRadius) + ' Q ' + leftX + ' ' + servicesTurnY + ' ' + leftX + ' ' + (servicesTurnY + servicesRadius));
       mark('services-left', servicesTurnY - innerHeight * .42);
-      add('V ' + stackMiddleY);
-      mark('inside-stack', stackMiddleY - innerHeight * .5);
-      add('V ' + lowerText.bottom);
-      mark('services-text', lowerText.bottom - innerHeight * .55);
+      add('V ' + servicesMiddleY);
+      mark('services-cards', servicesMiddleY - innerHeight * .5);
       add('V ' + (projectsTurnY - projectsRadius));
       mark('services-exit', projectsTurnY - innerHeight * .55);
       add('Q ' + leftX + ' ' + projectsTurnY + ' ' + (leftX + projectsRadius) + ' ' + projectsTurnY + ' H ' + (rightX - projectsRadius) + ' Q ' + rightX + ' ' + projectsTurnY + ' ' + rightX + ' ' + (projectsTurnY + projectsRadius));
@@ -659,19 +607,17 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
       add('V ' + aboutMiddleY);
       mark('about-content', aboutMiddleY - innerHeight * .5);
       add('V ' + about.bottom);
-      mark('about-exit', about.bottom - innerHeight * .6);
+      mark('about-exit', capClosingScroll(about.bottom - innerHeight * .6, .22));
       add('V ' + (contactTurnY - contactRadius));
-      mark('contact-transition', contactTurnY - innerHeight * .55);
+      mark('contact-transition', capClosingScroll(contactTurnY - innerHeight * .55, .18));
       add('Q ' + leftX + ' ' + contactTurnY + ' ' + (leftX + contactRadius) + ' ' + contactTurnY + ' H ' + (compactAxisX - contactRadius) + ' Q ' + compactAxisX + ' ' + contactTurnY + ' ' + compactAxisX + ' ' + (contactTurnY + contactRadius));
-      mark('contact-entry', contactTurnY - innerHeight * .35);
+      mark('contact-entry', capClosingScroll(contactTurnY - innerHeight * .35, .08));
       add('V ' + endY);
       mark('contact', maxScroll);
     } else {
       const cue = startCue ? box(startCue) : null;
       startX = Math.min(width - 54, cue ? (cue.left + cue.right) / 2 : services.right - 36);
       const serviceGutterX = Math.min(width - 20, services.right + 28);
-      const landing = box(landingTitle!);
-      const lastPanel = box(finalServicePanel!);
       const left = Math.max(24, projects.left - 24);
       const radius = 36;
       const aboutInset = Number.parseFloat(getComputedStyle(anchors[3]!).paddingRight) || 0;
@@ -681,44 +627,28 @@ if (svg && linePath && inverseLayer && inversePath && inverseClip && startNode &
       const contactRadius = Math.max(1, Math.min(20, (aboutRightX - endX) * .22, (contactTitle.top - contact.top) * .1));
       const contactTurnY = contact.top + (contactTitle.top - contact.top) * .38;
       startY = cue ? cue.bottom + 40 : hero.top + hero.height * .75;
-      const firstTurnY = services.top + (intro.top - services.top) * .52;
-      const firstRadius = Math.min(30, (serviceGutterX - startX) / 3);
-      const landingTurnY = landing.top + landing.height * .58;
-      const stackExitY = Math.max(stack.bottom, lastPanel.bottom);
-      const lowerTextGap = Math.max(0, lowerText.top - stackExitY);
-      const capabilitiesTurnY = stackExitY + Math.min(24, lowerTextGap * .3);
-      const capabilitiesCopy = box(capabilities!.querySelector<HTMLElement>('p')!);
-      const capabilitiesGutterX = Math.max(services.left + 28, capabilitiesCopy.left - 36);
-      const capabilitiesRadius = Math.max(1, Math.min(20, lowerTextGap * .22, (capabilitiesGutterX - left) * .1));
-      const capabilitiesToProjectsGap = Math.max(0, projects.top - lowerText.bottom);
-      const clearY = lowerText.bottom + Math.min(36, capabilitiesToProjectsGap * .45);
-      const clearRadius = Math.min(24, capabilitiesToProjectsGap * .16, (capabilitiesGutterX - left) * .12);
+      const servicesRadius = Math.min(30, servicesGap * .22, (serviceGutterX - startX) / 3);
+      const projectsRadius = Math.min(radius, projectsGap * .22);
       const ramiroTurnY = about.top + Math.min(64, Math.max(36, (aboutTitle.top - about.top) * .35));
       const ramiroTurnRadius = Math.max(1, Math.min(radius, (aboutTitle.top - ramiroTurnY) * .4));
       d = `M ${startX} ${startY}`;
       mark('hero', startY - innerHeight * .8);
-      add(`V ${firstTurnY - firstRadius} Q ${startX} ${firstTurnY} ${startX + firstRadius} ${firstTurnY} H ${serviceGutterX - firstRadius} Q ${serviceGutterX} ${firstTurnY} ${serviceGutterX} ${firstTurnY + firstRadius}`);
+      add(`V ${servicesTurnY - servicesRadius} Q ${startX} ${servicesTurnY} ${startX + servicesRadius} ${servicesTurnY} H ${serviceGutterX - servicesRadius} Q ${serviceGutterX} ${servicesTurnY} ${serviceGutterX} ${servicesTurnY + servicesRadius}`);
       mark('services-entry', services.top - innerHeight * .55);
-      add(`V ${landingTurnY - radius}`);
-      mark('landing-pages-approach', landing.top - innerHeight * .55);
-      add(`Q ${serviceGutterX} ${landingTurnY} ${serviceGutterX - radius} ${landingTurnY} H ${left + radius} Q ${left} ${landingTurnY} ${left} ${landingTurnY + radius}`);
-      mark('landing-pages-turn', landing.top - innerHeight * .5);
-      add(`V ${stackExitY - capabilitiesRadius}`);
-      mark('redesigns-exit', stackExitY - innerHeight * .55);
-      add(`Q ${left} ${capabilitiesTurnY} ${left + capabilitiesRadius} ${capabilitiesTurnY} H ${capabilitiesGutterX - capabilitiesRadius} Q ${capabilitiesGutterX} ${capabilitiesTurnY} ${capabilitiesGutterX} ${capabilitiesTurnY + capabilitiesRadius}`);
-      mark('capabilities-approach', lowerText.top - innerHeight * .5);
-      add(`V ${clearY - clearRadius} Q ${capabilitiesGutterX} ${clearY} ${capabilitiesGutterX - clearRadius} ${clearY} H ${left + clearRadius} Q ${left} ${clearY} ${left} ${clearY + clearRadius}`);
-      mark('capabilities-clear', lowerText.bottom - innerHeight * .5);
-      add(`V ${projects.top}`);
-      mark('projects', projects.top - innerHeight * .3);
+      add(`V ${servicesMiddleY}`);
+      mark('services-cards', servicesMiddleY - innerHeight * .5);
+      add(`V ${projectsTurnY - projectsRadius}`);
+      mark('services-exit', serviceCards.bottom - innerHeight * .45);
+      add(`Q ${serviceGutterX} ${projectsTurnY} ${serviceGutterX - projectsRadius} ${projectsTurnY} H ${left + projectsRadius} Q ${left} ${projectsTurnY} ${left} ${projectsTurnY + projectsRadius} V ${projectTitle.top}`);
+      mark('projects', projectTitle.top - innerHeight * .3);
       add(`V ${projectsEnd.bottom}`);
       mark('projects-exit', projectsEnd.bottom - innerHeight * .55);
       add(`V ${ramiroTurnY - ramiroTurnRadius} Q ${left} ${ramiroTurnY} ${left + ramiroTurnRadius} ${ramiroTurnY} H ${aboutRightX - ramiroTurnRadius} Q ${aboutRightX} ${ramiroTurnY} ${aboutRightX} ${ramiroTurnY + ramiroTurnRadius}`);
       mark('about', about.top - innerHeight * .4);
       add(`V ${contactTurnY - contactRadius}`);
-      mark('contact-entry', contactTurnY - innerHeight * .55);
+      mark('contact-entry', capClosingScroll(contactTurnY - innerHeight * .55, .18));
       add(`Q ${aboutRightX} ${contactTurnY} ${aboutRightX - contactRadius} ${contactTurnY} H ${endX + contactRadius} Q ${endX} ${contactTurnY} ${endX} ${contactTurnY + contactRadius}`);
-      mark('contact-turn', contactTurnY - innerHeight * .35);
+      mark('contact-turn', capClosingScroll(contactTurnY - innerHeight * .35, .08));
       add(`V ${endY}`);
       mark('contact', maxScroll);
     }
