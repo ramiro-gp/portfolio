@@ -73,7 +73,7 @@ export const copy: Record<LocaleCode, Copy> = {
     contactTitle: 'Contame qué web necesitás.', backToTop: 'IR ARRIBA',
     guidance: 'Podés contarme qué necesitás, para qué, si ya tenés una web y compartir referencias o un plazo deseado. No hace falta tener todo definido para escribirme.',
     copyEmail: 'Copiar email', copyPhone: 'Copiar teléfono', emailCopied: 'Email copiado', emailCopyError: 'No se pudo copiar el email; podés seleccionarlo manualmente', phoneCopied: 'Teléfono copiado', phoneCopyError: 'No se pudo copiar el teléfono; podés seleccionarlo manualmente',
-    metaTitle: 'Diseño web freelance en Argentina | ramita.dev', metaDescription: 'Diseño y desarrollo de sitios institucionales y landing pages para negocios y profesionales. Trabajo directo con Ramiro Garcia, desde la definición hasta la publicación.', socialTitle: 'Ramiro Garcia — Diseño y desarrollo de sitios web', socialDescription: 'Sitios institucionales, landing pages y rediseños, con trato directo.'
+    metaTitle: 'Diseño web freelance en Argentina | ramita.dev', metaDescription: 'Diseño y desarrollo sitios web para negocios y profesionales en Argentina. Sitios institucionales, landing pages y rediseños. Hablá conmigo, Ramiro Garcia.', socialTitle: 'Ramiro Garcia — Diseño y desarrollo de sitios web', socialDescription: 'Sitios institucionales, landing pages y rediseños, con trato directo.'
   },
   en: {
     brandLabel: 'ramita.dev, home', skip: 'Skip to content', menu: 'Menu', closeMenu: 'Close menu', navLabel: 'Main navigation',

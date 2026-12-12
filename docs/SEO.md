@@ -1,5 +1,13 @@
 # SEO de ramita.dev — auditoría 2026-10-19 y publicación 2026-10-20
 
+## Seguimiento del 12/12/2026
+
+Ramiro aprobó esta descripción para la portada en español, compartida por la etiqueta de descripción y WebPage en JSON-LD.
+
+> Diseño y desarrollo sitios web para negocios y profesionales en Argentina. Sitios institucionales, landing pages y rediseños. Hablá conmigo, Ramiro Garcia.
+
+Se conserva el título. Evaluar impresiones y CTR de la portada en Argentina después del nuevo rastreo, separando búsquedas de marca y comerciales cuando haya datos. Los informes mensuales son privados y cualquier publicación futura requiere aprobación.
+
 ## Seguimiento mensual — 2026-11-29
 
 Seguimiento programado en Codex para el día 5 de cada mes a las 10:00 de Buenos Aires. Compara el mes calendario cerrado con el anterior en Search Console y usa GA4 para señales de intención de contacto orgánico cuando hay acceso. Prioriza diseño web freelance en Argentina, sitios institucionales, diseño de landing pages y rediseño web. Las propuestas de copy o cambios técnicos se presentan a Ramiro antes de implementarlas.

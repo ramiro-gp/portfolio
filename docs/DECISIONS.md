@@ -1,5 +1,7 @@
 # DECISIONS.md
 
+2026-12-12 — Ramiro aprueba la nueva descripción de la portada española documentada en [SEO](SEO.md) y confirma el seguimiento mensual privado sin publicaciones automáticas.
+
 2026-11-29 — Ramiro elimina la numeración del menú, las secciones y Servicios, y permite conservar el contador de Proyectos. Define tres tarjetas de servicios de altura natural, retira el tilt de las capturas del carrusel e incorpora Acacias Apart en Rediseños con un comparador de escritorio y otro de celular iniciados a la mitad.
 
 2026-11-29 — Tras revisar los cambios, Ramiro pide enlazar Acacias Apart al sitio del proyecto y dar altura natural a Contacto. Solicita un seguimiento mensual del SEO con aviso previo de las modificaciones propuestas en la web.
