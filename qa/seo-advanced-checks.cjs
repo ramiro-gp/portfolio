@@ -34,7 +34,7 @@ async function contextFor(directory, options = {}) {
   return context;
 }
 async function state(page) {
-  return page.evaluate(() => ({ overflow:document.documentElement.scrollWidth-innerWidth, lang:document.documentElement.lang, h1:document.querySelectorAll('h1').length, services:document.querySelectorAll('[data-service-panel]').length, projects:document.querySelectorAll('[data-project-card]').length, missingAlt:[...document.images].filter(x=>!x.hasAttribute('alt')).length, schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent)), banner:!!document.querySelector('[data-consent-notice]'), google:!!document.querySelector('script[src*="googletagmanager"]') }));
+  return page.evaluate(() => ({ overflow:document.documentElement.scrollWidth-innerWidth, lang:document.documentElement.lang, h1:document.querySelectorAll('h1').length, services:document.querySelectorAll('#servicios .service-card').length, projects:document.querySelectorAll('[data-project-card]').length, missingAlt:[...document.images].filter(x=>!x.hasAttribute('alt')).length, schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent)), banner:!!document.querySelector('[data-consent-notice]'), google:!!document.querySelector('script[src*="googletagmanager"]') }));
 }
 (async () => {
   browser = await chromium.launch({headless:true, executablePath:'C:/Users/ramiro/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'});
@@ -49,7 +49,7 @@ async function state(page) {
       const actual = await state(page);
       assert.equal(actual.lang,lang); assert.equal(actual.h1,1); assert.equal(actual.services,3); assert.equal(actual.projects,4); assert.equal(actual.missingAlt,0); assert.ok(actual.overflow<=1);
       assert.equal(actual.google,false); assert.equal(actual.banner,analyticsEnabled);
-      if (analyticsEnabled) await page.locator('[data-consent-reject]').click();
+      if (analyticsEnabled) await page.locator('[data-consent-close]').click();
       const serviceSchema = actual.schema.filter(x=>x['@type']==='Service');
       assert.equal(serviceSchema.length,3);
       for (const service of serviceSchema) {
@@ -96,15 +96,53 @@ async function state(page) {
   }
   const privacyContext=await contextFor('dist');const privacy=await privacyContext.newPage();
   await privacy.goto('https://ramita.dev/privacidad/'); assert.equal(await privacy.locator('h1').textContent(),'Privacidad y cookies');
-  if (analyticsEnabled) await privacy.locator('[data-consent-reject]').click();
+  if (analyticsEnabled) await privacy.locator('[data-consent-close]').click();
   assert.equal(await privacy.locator('link[rel=canonical]').getAttribute('href'),'https://ramita.dev/privacidad/');
   await privacy.screenshot({path:path.join(out,'privacy-390.png')});await privacyContext.close();
+  if (analyticsEnabled) {
+    const isolated = await contextFor('dist', {reducedMotion:'no-preference',viewport:{width:1280,height:800}});
+    await isolated.addCookies([{name:'__Secure-ramita-prefs',value:encodeURIComponent(JSON.stringify({v:1,theme:'dark',darkAccent:'dark-blue',locale:'en'})),domain:'.ramita.dev',path:'/',secure:true}]);
+    const tab = await isolated.newPage();
+    tab.setDefaultTimeout(4000);
+    tab.on('pageerror', e=>report.errors.push(e.message));
+    await tab.goto('https://ramita.dev/privacidad/');
+    assert.equal(await tab.locator('html').getAttribute('data-accent'),'dark-blue');
+    assert.equal(await tab.locator('dialog').getAttribute('lang'),'en');
+    await tab.mouse.click(5,5);
+    assert.equal(await tab.locator('dialog').isVisible(),false);
+    await tab.screenshot({path:path.join(out,'privacy-desktop.png')});
+    await tab.goto('https://ramita.dev/');
+    const links=await tab.locator('a[href*="utm_source="]').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.equal(new Set(links).size,4);
+    assert.ok(await tab.locator('a[href="https://lingo-hive.vercel.app/"]').count() > 0);
+    assert.ok(links.every(h=>h.endsWith('?utm_source=ramitadev&utm_medium=referral&utm_campaign=portfolio')));
+    await tab.keyboard.press('Escape');
+    assert.equal(await tab.locator('dialog').isVisible(),false);
+    await tab.reload();
+    await tab.locator('[data-customize]').hover();
+    await tab.waitForSelector('dialog .custom-cursor.is-hover');
+    await tab.locator('[data-customize]').click();
+    assert.equal(await tab.locator('[data-clicks]').isDisabled(),true);
+    await tab.locator('[data-visits]').click();
+    await tab.locator('[data-clicks]').hover();
+    await tab.waitForSelector('dialog .custom-cursor.is-hover');
+    await tab.screenshot({path:path.join(out,'switches.png')});
+    await tab.locator('[data-clicks]').click();
+    await tab.locator('[data-visits]').click();
+    assert.equal(await tab.locator('[data-clicks]').isChecked(),false);
+    await tab.locator('[data-visits]').click();
+    await tab.locator('[data-save]').click();
+    await tab.reload();
+    await tab.locator('.hero .cta').click();
+    assert.deepEqual(await tab.evaluate(()=>window.dataLayer.filter(x=>x[0]==='event').map(x=>x[1])),['page_view']);
+    await isolated.close();
+  }
   // A separate build with a synthetic stream ID tests acceptance/rejection without a real account.
-  const context=await contextFor('.cache/seo-analytics-dist');const page=await context.newPage();
+  const context=await contextFor(process.env.QA_FIXTURE || '.cache/seo-analytics-dist');const page=await context.newPage();
   await page.goto('https://ramita.dev/?email=private%40example.com#sensitive',{referer:'https://www.google.com/search?q=DO_NOT_TRANSMIT&email=private%40example.com'});
   assert.equal(await page.locator('[data-consent-notice]').isVisible(),true);
   assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
-  await page.locator('[data-consent-reject]').click();
+  await page.locator('[data-customize]').click(); await page.locator('[data-visits]').uncheck(); await page.locator('[data-save]').click();
   assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
   await page.reload();assert.equal(await page.locator('[data-consent-notice]').isVisible(),false);
   await page.locator('[data-consent-preferences]').click();
@@ -121,6 +159,7 @@ async function state(page) {
   await page.locator('.hero .cta').click();
   await page.locator('[data-project-select]').nth(1).click();await page.locator('[data-project-detail]').nth(1).locator('a').click();
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}}));
+  await page.locator('.redesign-heading a').click();
   await page.locator('.email-row [data-copy]').click();
   await page.waitForFunction(()=>window.dataLayer.some(x=>x[0]==='event'&&x[1]==='contact_copy'));
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('simulated clipboard denial');}}}));
@@ -130,14 +169,16 @@ async function state(page) {
   assert.equal(events.filter(x=>x[1]==='page_view').length,1);
   assert.equal(events.filter(x=>x[1]==='contact_click').length,3);
   assert.ok(events.some(x=>x[1]==='contact_click'&&x[2].section_id==='header'));
-  for(const name of ['social_click','cta_click','project_visit','contact_copy']) assert.equal(events.filter(x=>x[1]===name).length,1);
+  assert.equal(events.filter(x=>x[1]==='project_visit').length,2);
+  assert.ok(events.some(x=>x[1]==='project_visit' && x[2].destination_id==='acacias' && x[2].section_id==='projects'));
+  for(const name of ['social_click','cta_click','contact_copy']) assert.equal(events.filter(x=>x[1]===name).length,1);
   assert.equal(commands.find(x=>x[0]==='config')[2].page_location,'https://ramita.dev/');
   assert.equal(commands.find(x=>x[0]==='config')[2].page_referrer,'https://www.google.com/');
   assert.equal(commands.find(x=>x[0]==='config')[2].ignore_referrer,false);
   assert.ok(!JSON.stringify(commands).includes('private%40') && !JSON.stringify(commands).includes('sensitive') && !JSON.stringify(commands).includes('DO_NOT_TRANSMIT'));
   const before=events.length;
   await context.addCookies([{name:'_ga',value:'test',domain:'ramita.dev',path:'/',secure:true},{name:'_ga_TEST1234',value:'test',domain:'.ramita.dev',path:'/',secure:true}]);
-  await page.locator('[data-consent-preferences]').click();await page.locator('[data-consent-reject]').click();
+  await page.locator('[data-consent-preferences]').click();await page.locator('[data-customize]').click(); await page.locator('[data-visits]').uncheck(); await page.locator('[data-save]').click();
   await page.locator('#contacto a.email').click();
   assert.equal(await page.evaluate(()=>window.dataLayer.filter(x=>x[0]==='event').length),before);
   assert.equal((await context.cookies()).filter(x=>x.name.startsWith('_ga')).length,0);
@@ -154,7 +195,7 @@ async function state(page) {
   for (const lang of ['es','ja']) {
     const context=await contextFor('dist',{viewport:{width:320,height:740}});const page=await context.newPage();
     await page.goto('https://ramita.dev'+(lang==='es'?'/':'/ja/'));
-    if (analyticsEnabled) await page.locator('[data-consent-reject]').click();
+    if (analyticsEnabled) await page.locator('[data-consent-close]').click();
     await page.addStyleTag({content:'html{font-size:200% !important}'});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1));
     await page.locator('footer').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,`${lang}-320-text200.png`)});

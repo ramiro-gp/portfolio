@@ -1,0 +1,12 @@
+{
+  "source_sha256": "85e5ef353081175fb9f764f037c550dd4b5ad913cb030c0de98a5d4d4018014b",
+  "corpus_files": [
+    "locales.ts",
+    "projects.ts",
+    "analytics.ts"
+  ],
+  "codepoints": 416,
+  "bytes": 96288,
+  "sha256": "2769a35363a13eaf880f7202d42342cdc1af18d34d322e03aa7cc062c7ca3ddd",
+  "missing_ja_glyphs": []
+}

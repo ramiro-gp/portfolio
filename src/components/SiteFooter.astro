@@ -1,0 +1,13 @@
+---
+import type { LocaleCode } from '../content/locales';
+import Analytics from './Analytics.astro';
+import { analyticsId, privacyCopy } from '../content/analytics';
+const { locale } = Astro.props as { locale: LocaleCode };
+---
+<footer class="footer rail"><span>ramita<span class="brand-dot">.</span>dev</span><div class="footer-utilities"><a href="/privacidad/">{privacyCopy[locale].privacy}</a>{analyticsId && <button type="button" data-consent-preferences hidden>{privacyCopy[locale].preferences}</button>}<span>Ramiro Garcia</span></div></footer>
+<Analytics locale={locale} />
+{Astro.url.pathname === '/privacidad/' && (['en','pt','fr','ja'] as const).map(code =>
+  <template data-consent-language={code}><Analytics locale={code} /></template>
+)}
+<div class="custom-cursor" aria-hidden="true" data-cursor></div>
+<script src="../scripts/analytics.ts"></script>

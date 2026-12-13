@@ -36,3 +36,7 @@ En la próxima adaptación visual del header público, usar etiquetas de navegac
 Al cambiar el portfolio, identificar si el ajuste afecta los recursos visuales replicados o los valores del contrato. Adaptar el portal mediante un cambio explícito en WebAdmin. Mantener los identificadores cuando el ajuste sea visual. Para un cambio incompatible, documentar la versión y cómo se conservan las preferencias anteriores, preparar lectores compatibles en ambos proyectos y luego habilitar los nuevos escritores.
 
 Verificar la lectura bidireccional en HTTPS con un navegador aislado, la migración sin sobrescritura, la independencia de los dos colores, las rutas del portfolio, las diez variantes visuales y los cinco idiomas. En el portal, comprobar además el enlace de seguimiento, la CSP, las cabeceras de privacidad y el alcance público de los estilos.
+
+## Alcance del cambio del 2026-12-13
+
+El modal de estadísticas y las campañas de proyectos corresponden al portfolio. Se conserva el contrato de preferencias v1. El portal puede heredar el tono secundario de los enlaces utilitarios del pie sin incorporar Analytics ni compartir consentimientos.

@@ -42,7 +42,7 @@ let browser;
  assert.equal(await page.locator('[data-consent-notice]').getAttribute('data-measurement-id'),id);
  assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
  assert.equal(report.events.length,0);
- await page.locator('[data-consent-reject]').click();
+ await page.locator('[data-customize]').click(); await page.locator('[data-visits]').uncheck(); await page.locator('[data-save]').click();
  await page.reload({waitUntil:'networkidle'});
  assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
  assert.equal(report.events.length,0);
@@ -65,9 +65,10 @@ let browser;
    await page.locator('[data-project-select]').nth(index).click();
    await page.locator('[data-project-detail]').nth(index).locator('a').click();
  }
- await page.waitForFunction(()=>window.dataLayer.filter(x=>x[0]==='event').length>=11);
+ await page.locator('.redesign-heading a').click();
+ await page.waitForFunction(()=>window.dataLayer.filter(x=>x[0]==='event').length>=12);
  // Wait for GA's batching, separately from successful UI event dispatch.
- for(let attempt=0;attempt<25 && report.events.filter(x=>x.event==='project_visit').length<4;attempt++)await page.waitForTimeout(1000);
+ for(let attempt=0;attempt<25 && report.events.filter(x=>x.event==='project_visit').length<5;attempt++)await page.waitForTimeout(1000);
  for(const event of report.events){
    assert.equal(event.stream,id);assert.ok([200,204].includes(event.status));
    assert.equal(event.page,'https://ramita.dev/');
@@ -76,10 +77,10 @@ let browser;
  for(const name of ['page_view','contact_click','contact_copy','social_click','cta_click','project_visit'])assert.ok(report.events.some(x=>x.event===name),`Missing transport for ${name}`);
  assert.equal(report.events.filter(x=>x.event==='page_view').length,1);
  assert.equal(report.events.filter(x=>x.event==='contact_click').length,3);
- assert.equal(report.events.filter(x=>x.event==='project_visit').length,4);
+ assert.equal(report.events.filter(x=>x.event==='project_visit').length,5);
  assert.ok(!report.events.some(x=>['click','scroll','form_start','form_submit','file_download','generate_lead'].includes(x.event)));
  const before=report.events.length;
- await page.locator('[data-consent-preferences]').click();await page.locator('[data-consent-reject]').click();
+ await page.locator('[data-consent-preferences]').click();await page.locator('[data-customize]').click(); await page.locator('[data-visits]').uncheck(); await page.locator('[data-save]').click();
  await page.locator('#contacto .email').click();await page.waitForTimeout(1200);
  assert.equal(report.events.length,before);
  assert.equal((await context.cookies()).filter(x=>x.name.startsWith('_ga')).length,0);

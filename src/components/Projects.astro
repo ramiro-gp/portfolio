@@ -1,4 +1,5 @@
 ---
+import { projectUrls } from '../content/projectUrls';
 import { copy, type LocaleCode } from '../content/locales';
 import { projectCopy } from '../content/projects';
 import ProjectRedesign from './ProjectRedesign.astro';
@@ -6,10 +7,10 @@ const { locale } = Astro.props as { locale: LocaleCode };
 const t = copy[locale];
 const p = projectCopy[locale];
 const projects = [
-  { id: 'residencias', name: 'Residencias Grupo Casa', url: 'https://residenciasgrupocasa.com.ar/', image: 'residencias', width: 390, height: 844, state: t.caseState, description: p.residencias, action: t.viewSite },
-  { id: 'jlaberturas', name: 'JL Aberturas', url: 'https://jlaberturas.com.ar/', image: 'jlaberturas', width: 360, height: 812, state: 'Landing page', description: p.jl, action: t.viewSite },
-  { id: 'veganrecords', name: 'Vegan Records', url: 'https://veganrecords.com.ar/', image: 'veganrecords', width: 360, height: 812, state: 'Google Sheets', description: p.vegan, action: t.viewSite },
-  { id: 'lingohive', name: 'LingoHive', url: 'https://lingo-hive.vercel.app/', image: 'lingohive', width: 390, height: 844, state: t.lingohive.state, description: p.lingohive, action: t.lingohive.viewDemo }
+  { id: 'residencias', name: 'Residencias Grupo Casa', url: projectUrls.residencias, image: 'residencias', width: 390, height: 844, state: t.caseState, description: p.residencias, action: t.viewSite },
+  { id: 'jlaberturas', name: 'JL Aberturas', url: projectUrls.jlaberturas, image: 'jlaberturas', width: 360, height: 812, state: 'Landing page', description: p.jl, action: t.viewSite },
+  { id: 'veganrecords', name: 'Vegan Records', url: projectUrls.veganrecords, image: 'veganrecords', width: 360, height: 812, state: 'Google Sheets', description: p.vegan, action: t.viewSite },
+  { id: 'lingohive', name: 'LingoHive', url: projectUrls.lingohive, image: 'lingohive', width: 390, height: 844, state: t.lingohive.state, description: p.lingohive, action: t.lingohive.viewDemo }
 ];
 ---
 <section class="section projects project-showcase rail" id="proyectos" tabindex="-1" aria-labelledby="projects-title" data-line-anchor="projects" data-project-showcase style={`--project-count:${projects.length}`}>

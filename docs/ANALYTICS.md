@@ -1,5 +1,13 @@
 # GA4 y Search Console — ramita.dev
 
+## Revisión del 2026-12-13
+
+GA4 confirmó tráfico en las últimas 48 horas y la vinculación del dominio con el flujo 16256938473. Search Console mostró las seis URL indexadas, siete redirecciones excluidas y sitemap correcto leído el 8 de diciembre. Estas comprobaciones corresponden a la versión publicada antes del cambio.
+
+En el nuevo diálogo, Visitas permite la medición básica de GA4 con zona aproximada por IP. Clics y copias depende de Visitas y controla los eventos de interacción propios. Se conserva la elección anterior durante el plazo restante. Guardar ambos apagados retira el permiso. Ignorar no modifica la elección ni habilita la etiqueta. Cookies en el pie permite volver a configurar.
+
+LingoHive mantiene la URL limpia. Los otros cuatro proyectos llevan utm_source=ramitadev, utm_medium=referral y utm_campaign=portfolio. project_visit incorpora acacias. La recepción y la atribución dependen del consentimiento y la configuración del destino. En las fuentes locales revisadas, JL filtra la fuente sin punto y Residencias configura page_location sin parámetros. No se verificó recepción en propiedades de terceros.
+
 ## Continuación autorizada — 2026-11-02
 
 Ramiro pide completar GA4 y SEO sin contratar servicios. Se utiliza **Google Analytics estándar**, sin Analytics 360, publicidad, APIs pagas, BigQuery ni suscripciones. La propiedad existente de Residencias Grupo Casa pertenece a otro proyecto y se conserva intacta.

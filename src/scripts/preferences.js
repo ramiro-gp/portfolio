@@ -98,6 +98,7 @@
   applyAppearance({ ...readLocalAppearance(), ...readCookie() });
 
   window.ramitaPreferences = {
+    locale: readCookie()?.locale,
     refresh() {
       const local = readLocalAppearance();
       const shared = readCookie();

@@ -4,13 +4,48 @@ import type { LocaleCode } from '../content/locales';
 const { locale } = Astro.props as { locale: LocaleCode };
 const t = privacyCopy[locale];
 ---
-{analyticsId && <aside class="cookie-notice" data-consent-notice data-measurement-id={analyticsId} aria-label={t.preferences} hidden>
-  <p>{t.text} <a href="/privacidad/">{t.privacy}</a></p>
-  <div><button type="button" data-consent-accept>{t.accept}</button><button type="button" data-consent-reject>{t.reject}</button></div>
-</aside>}
-<script src="../scripts/analytics.ts"></script>
+{analyticsId && <dialog lang={locale} data-consent-notice data-measurement-id={analyticsId} aria-labelledby="cookie-title" aria-describedby="cookie-info">
+  <div class="cookie-panel">
+    <button type="button" data-consent-close aria-label={t.close}>×</button>
+    <h2 id="cookie-title">{t.title}</h2>
+    <p id="cookie-info">{t.text} <a href="/privacidad/">{t.privacy}</a></p>
+    <div data-options hidden>
+      <label data-switch><span>{t.visits}</span><input type="checkbox" role="switch" data-visits /></label>
+      <label data-switch><span>{t.clicks}<small>{t.requires}</small></span><input type="checkbox" role="switch" data-clicks disabled /></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-customize>{t.customize}</button>
+      <button type="button" data-consent-accept data-primary>{t.accept}</button>
+      <button type="button" data-back hidden>{t.back}</button>
+      <button type="button" data-save data-primary hidden>{t.save}</button>
+    </div>
+  </div>
+</dialog>}
 <style>
-  .cookie-notice{position:fixed;z-index:120;inset:auto 16px 16px;margin-inline:auto;max-width:760px;padding:16px 20px;border:1px solid var(--divider);background:var(--bg);color:var(--text);display:flex;align-items:center;gap:20px;box-shadow:0 4px 20px #00000012;font-size:.9375rem;line-height:1.5}
-  .cookie-notice[hidden]{display:none}.cookie-notice p{margin:0}.cookie-notice>div{display:flex;gap:8px;flex-shrink:0}.cookie-notice button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--divider);padding:8px 12px;min-height:44px;cursor:pointer}.cookie-notice button:hover,.cookie-notice button:focus-visible{border-color:var(--accent)}
-  @media(max-width:600px){.cookie-notice{inset-inline:12px;bottom:12px;display:block;padding:14px 16px}.cookie-notice>div{margin-top:10px}}
+  :global(html:has(dialog[data-consent-notice][open])) { overflow:hidden }
+  dialog { width:min(30rem, 100% - 32px); max-height:calc(100dvh - 32px); padding:0; margin:auto; border:1px solid var(--divider); border-radius:20px; background:var(--bg); color:var(--text); overscroll-behavior:contain }
+  dialog[lang=ja] { font-family:Instrument Sans,Noto Sans JP,sans-serif }
+  dialog::backdrop { background:rgb(10 12 11 / 52%) }
+  :global(html.cursor-ready) dialog::backdrop, :global(html.cursor-ready) [data-switch], :global(html.cursor-ready) input { cursor:none }
+  dialog :global(.custom-cursor) { outline:1px solid var(--bg) }
+  .cookie-panel { padding:clamp(20px,5vw,32px) }
+  [data-consent-close] { position:absolute; right:6px; top:6px; font-size:1.7rem; width:44px; border:0 }
+  h2 { font-size:clamp(1.45rem,5vw,1.875rem); line-height:1.15; padding-right:32px; text-wrap:balance }
+  p { margin:16px 0 20px; color:var(--muted) }
+  [data-switch] { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:12px; min-height:52px; border-top:1px solid var(--divider); cursor:pointer }
+  small { display:block; color:var(--muted); margin-top:4px }
+  input { appearance:none; flex:none; margin:0; width:46px; height:26px; border-radius:16px; background:var(--muted); padding:4px; cursor:pointer }
+  input::before { content:''; display:block; background:var(--bg); width:18px; height:18px; border-radius:50% }
+  input:checked { background:var(--accent) }
+  input:checked::before { transform:translateX(20px) }
+  input:disabled { opacity:.45 }
+  input:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+  @media (prefers-reduced-motion:no-preference) { input::before { transition:transform .15s ease } }
+  @media (forced-colors:active) { input { appearance:auto } }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+  button { background:transparent; cursor:pointer; min-height:46px; font-weight:500 }
+  .actions button { flex:1 1 auto; overflow-wrap:anywhere; border:1px solid var(--border); padding:10px 14px; border-radius:24px }
+  button:hover { border-color:var(--accent); color:var(--accent) }
+  .actions [data-primary] { background:var(--accent); color:var(--on-accent); border-color:var(--accent) }
+  [data-primary]:hover { text-decoration:underline; text-underline-offset:4px }
 </style>

@@ -24,7 +24,8 @@ const report = {at:new Date().toISOString(),simulated:true,cases:[],errors:[]};
       });
       const page=await context.newPage();
       await page.goto('https://ramita.dev/');
-      await page.locator(mode==='rejected'?'[data-consent-reject]':'[data-consent-accept]').click();
+      if(mode==='rejected') await page.locator('[data-customize]').click();
+      await page.locator(mode==='rejected'?'[data-save]':'[data-consent-accept]').click();
       if(mode!=='rejected')await page.waitForFunction(()=>!!window.gtag);
       if(mode==='modified-click') {
         const preserved=await page.locator('#contacto a.phone').evaluate(link=>link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,ctrlKey:true,button:0})));

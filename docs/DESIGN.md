@@ -1,6 +1,6 @@
 # DESIGN.md — ramita.dev V2
 
-Actualización de soporte SEO/medición autorizada el 2026-11-02: conservar identidad y recorrido comercial; footer añade Privacidad (política española identificada en otros idiomas). Si se activa una propiedad GA comprobada, aviso compacto inferior con texto breve, Aceptar/Rechazar con igual jerarquía y enlace; sin modal/foco atrapado ni lenguaje técnico comercial. El footer permite cambiar Cookies. Sin ID de medición no se muestra aviso ni ese control. `/privacidad/` es página utilitaria sobria con tokens existentes. No se modifica Hero, menú, carrusel, motion ni la jerarquía comercial. QA/estado y límites en `docs/SEO-2026-11.md`.
+Actualización del 2026-12-13. Con GA4 configurado, diálogo centrado en el idioma y colores elegidos. Personalizar y Aceptar abren la configuración o conceden ambos permisos respectivamente. X, Escape y fondo cierran sin guardar. El cursor acompaña botones y switches con alternativa nativa en movimiento reducido. Privacidad usa el encabezado, las preferencias y el pie compartidos. El enlace Privacidad hereda el tono secundario del pie. Se mantiene la política en español.
 
 ## Responsabilidad y estado activo
 

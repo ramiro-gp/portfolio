@@ -375,3 +375,7 @@ No agregar framework cliente por defecto.
   accents, incluidos los valores y defaults registrados en `docs/DESIGN.md`.
 - El Hero estático requiere una última iteración de composición; H3 permanece
   abierto. No se agregan recursos gráficos ni motion.
+
+## 2026-12-13 — Consentimiento y atribución del portfolio
+
+Se adopta un modal con visitas y clics configurables, cierre sin guardar y revocación desde Cookies. Privacidad comparte controles y pie secundario. Se identifican las salidas de los proyectos excepto LingoHive con la fuente ramitadev. Ver DESIGN y ANALYTICS.

@@ -25,5 +25,5 @@ font.flavor = 'woff2'
 output = ROOT / 'public/fonts/NotoSansJP-ja.woff2'
 font.save(output)
 report = {'source_sha256': expected, 'corpus_files': files, 'codepoints': len(set(corpus)), 'bytes': output.stat().st_size, 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(), 'missing_ja_glyphs': missing}
-(ROOT / 'qa/seo/font-2026-11-02.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+(ROOT / 'qa/seo/font-2026-12-13.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(report))

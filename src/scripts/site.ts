@@ -187,6 +187,7 @@ if (header && menu && trigger && panel && main && footer) {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   });
   panel.querySelectorAll<HTMLAnchorElement>('[data-section-link]').forEach((link) => link.addEventListener('click', (event) => {
+    if (link.pathname !== location.pathname) return;
     event.preventDefault();
     const id = link.hash.slice(1);
     const fromKeyboard = event.detail === 0;
@@ -194,10 +195,10 @@ if (header && menu && trigger && panel && main && footer) {
     if (target) navigateToSection(target, fromKeyboard);
   }));
   header.querySelector<HTMLAnchorElement>('.brand')?.addEventListener('click', (event) => {
-    event.preventDefault();
     const fromKeyboard = event.detail === 0;
     const target = document.getElementById('inicio');
     if (!target) return;
+    event.preventDefault();
     if (menuOpen) navigateToSection(target, fromKeyboard);
     else { clearFragment(); scrollToPosition(0, target, fromKeyboard); }
   });
@@ -423,9 +424,9 @@ if (cursor && finePointer.matches && !reduceMotion.matches) {
   const refreshContext = () => {
     const target = document.elementFromPoint(x, y);
     const aboutBox = aboutScene?.getBoundingClientRect();
-    cursor.classList.toggle('is-hover', !!(target instanceof Element && target.closest('a,button,summary')));
-    cursor.classList.toggle('is-inverse', !!(!header?.hasAttribute('data-open') && aboutBox && y >= aboutBox.top && y <= aboutBox.bottom));
-    cursor.classList.toggle('is-on-accent', !!target?.closest('.cta'));
+    cursor.classList.toggle('is-hover', !!(target instanceof Element && target.closest('a,button,summary,[data-switch]')));
+    cursor.classList.toggle('is-inverse', !!(!target?.closest('dialog') && !header?.hasAttribute('data-open') && aboutBox && y >= aboutBox.top && y <= aboutBox.bottom));
+    cursor.classList.toggle('is-on-accent', !!target?.closest('.cta,[data-primary],input:checked'));
     cursor.classList.toggle('is-over-comparison', !!target?.closest('[data-comparison][data-interactive]'));
   };
   const scheduleContext = () => { if (!contextFrame) contextFrame = requestAnimationFrame(() => { contextFrame = 0; refreshContext(); }); };
