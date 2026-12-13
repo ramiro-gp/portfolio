@@ -86,7 +86,6 @@ document.addEventListener('visibilitychange', () => {
 
 let menuOpen = false;
 let closingPromise: Promise<void> | null = null;
-let priorBodyPadding = '';
 let priorOverflow = '';
 function closeMenu(restoreFocus = false): Promise<void> {
   if (!menu || !header || !trigger || !menuOpen) return Promise.resolve();
@@ -117,7 +116,6 @@ function closeMenu(restoreFocus = false): Promise<void> {
       if (main) main.inert = false;
       if (footer) footer.inert = false;
       if (skipLink) skipLink.inert = false;
-      document.body.style.paddingTop = priorBodyPadding;
       root.style.overflow = priorOverflow;
       if (restoreFocus) trigger.focus({ preventScroll: true });
       closingPromise = null;
@@ -131,7 +129,7 @@ function navigateToSection(target: HTMLElement, fromKeyboard: boolean): void {
   clearFragment();
   scrollSectionIntoView(target);
   void closing.then(() => {
-    // Re-align after the sticky header and scrollbar return to their final layout.
+    // Re-align after the scrollbar returns.
     scrollSectionIntoView(target);
     focusVisibleSection(target, fromKeyboard);
   });
@@ -142,9 +140,7 @@ function openMenu(): void {
   const box = trigger.getBoundingClientRect();
   header.style.setProperty('--menu-origin-x', `${box.left + box.width / 2}px`);
   header.style.setProperty('--menu-origin-y', `${box.top + box.height / 2}px`);
-  priorBodyPadding = document.body.style.paddingTop;
   priorOverflow = root.style.overflow;
-  document.body.style.paddingTop = `${header.getBoundingClientRect().height}px`;
   root.style.overflow = 'hidden';
   menu.open = true;
   menuOpen = true;
